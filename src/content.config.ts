@@ -34,6 +34,17 @@ export const collections = {
 			date: z.date()
 		})
 	}),
+	blog: defineCollection({
+		loader: glob({
+			pattern: '*.md',
+			base: './src/content/blog'
+		}),
+		schema: z.object({
+			title: z.string(),
+			tldr: z.string().optional(),
+			date: z.date()
+		})
+	}),
 	devTips: defineCollection({
 		loader: glob({
 			pattern: '*.md',
@@ -63,7 +74,7 @@ export const collections = {
 		schema: z.object({
 			title: z.string(),
 			artist: z.string(),
-			duration: z.number(),
+			duration: z.number().default(0),
 			energy: z.number(),
 			valence: z.number(),
 			isAlbumHighlight: z.boolean()
