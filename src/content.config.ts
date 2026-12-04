@@ -74,7 +74,7 @@ export const collections = {
 		schema: z.object({
 			title: z.string(),
 			artist: z.string(),
-			duration: z.number(),
+			duration: z.number().default(0),
 			energy: z.number(),
 			valence: z.number(),
 			isAlbumHighlight: z.boolean()
