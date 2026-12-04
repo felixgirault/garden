@@ -1,6 +1,11 @@
 ---
+import {getCollection} from 'astro:content';
 import Section from './Section.astro';
 import Card from './Card.astro';
+
+const [latestPost] = (await getCollection('blog')).sort(
+	(a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
 ---
 
 <Section>
@@ -197,6 +202,28 @@ import Card from './Card.astro';
 						An awesome list of articles, books, courses,
 						tools, design resources & newletters for web
 						developers.
+					</p>
+				</Card>
+			</li>
+
+			<li>
+				<Card>
+					<h4 slot="header">
+						<a href="/blog" set:text="Blog" />
+					</h4>
+
+					<p slot="body">
+						Long-form articles. Or not.
+						{latestPost && (
+							<>
+								<br />
+								Latest:{' '}
+								<a
+									href={`/blog/${latestPost.id}`}
+									set:text={latestPost.data.title}
+								/>
+							</>
+						)}
 					</p>
 				</Card>
 			</li>
